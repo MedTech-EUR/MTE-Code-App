@@ -259,7 +259,7 @@ export const TreeVisualization = ({ treeId, highlightedPath = [], onClose }) => 
           <div className="flex items-center gap-2">
             <button
               onClick={handlePrint}
-              className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-gray-600 bg-gray-50 border border-gray-200 rounded-lg hover:bg-gray-100 transition-colors"
+              className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-gray-600 bg-gray-50 border border-gray-200 rounded-lg hover:bg-gray-100 lift"
               title="Print tree"
             >
               <AppIcon name="Printer" size={14} />
@@ -267,7 +267,7 @@ export const TreeVisualization = ({ treeId, highlightedPath = [], onClose }) => 
             </button>
             <button
               onClick={toggleFullscreen}
-              className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 rounded-lg hover:bg-indigo-100 transition-colors"
+              className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 rounded-lg hover:bg-indigo-100 lift"
               title={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
             >
               <AppIcon name={isFullscreen ? 'Minimize2' : 'Maximize2'} size={14} />
@@ -275,7 +275,7 @@ export const TreeVisualization = ({ treeId, highlightedPath = [], onClose }) => 
             </button>
             <button
               onClick={onClose}
-              className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-amber-700 bg-amber-50 border border-amber-200 rounded-lg hover:bg-amber-100 transition-colors"
+              className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-amber-700 bg-amber-50 border border-amber-200 rounded-lg hover:bg-amber-100 lift"
             >
               <AppIcon name="ChevronLeft" size={14} />
               Back to Interactive

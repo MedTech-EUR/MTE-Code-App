@@ -73,7 +73,7 @@ export const ReaderActions = ({
                         type="button"
                         data-tour="bookmark"
                         onClick={(e) => { e.stopPropagation(); onToggleBookmark(); }}
-                        className={`text-sm border rounded px-2 py-1 transition active:scale-95 ${isBookmarked ? 'bg-purple-100 text-purple-700 border-purple-200' : 'text-gray-500 hover:text-purple-600 border-transparent hover:border-purple-100'}`}
+                        className={`text-sm border rounded px-2 py-1 lift ${isBookmarked ? 'bg-purple-100 text-purple-700 border-purple-200' : 'text-gray-500 hover:text-purple-600 border-transparent hover:border-purple-100'}`}
                         title={isBookmarked ? 'Remove bookmark' : `Bookmark this ${subject}`}
                         aria-label={labelled(isBookmarked ? 'Bookmarked' : 'Bookmark')}
                     >
@@ -91,7 +91,7 @@ export const ReaderActions = ({
                     ref={triggerRef}
                     type="button"
                     onClick={(e) => { e.stopPropagation(); setMenuOpen(!menuOpen); }}
-                    className="text-sm text-[#007A86] hover:text-[#005F68] border border-transparent hover:border-cyan-100 rounded px-2 py-1 flex items-center gap-1 font-medium transition-colors"
+                    className="text-sm text-[#007A86] hover:text-[#005F68] border border-transparent hover:border-cyan-100 rounded px-2 py-1 flex items-center gap-1 font-medium lift"
                     title={`Copy citation or reference link for this ${subject}`}
                     aria-label={labelled('Cite/Link')}
                     aria-expanded={menuOpen}
@@ -172,7 +172,7 @@ export const ReaderActions = ({
                 <button
                     type="button"
                     onClick={(e) => { e.stopPropagation(); onCopyText(); }}
-                    className="text-sm text-slate-600 hover:text-slate-900 border border-transparent hover:border-slate-200 rounded px-2 py-1 font-medium transition-colors"
+                    className="text-sm text-slate-600 hover:text-slate-900 border border-transparent hover:border-slate-200 rounded px-2 py-1 font-medium lift"
                     title={`Copy clean plain text of this ${subject}`}
                     aria-label={labelled('Copy Text')}
                 >

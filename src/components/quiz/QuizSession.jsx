@@ -80,7 +80,7 @@ export const QuizSession = ({ questions, onComplete, onExit }) => {
           <div className="stagger space-y-3">
             {currentQuestion.options.map(opt => {
               const isSelected = selectedOption === opt.id;
-              let optionClasses = "relative flex items-start p-4 rounded-xl border-2 transition-all duration-300 ease-out-soft cursor-pointer text-left w-full enabled:active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7654A1] focus-visible:ring-offset-2 ";
+              let optionClasses = "relative flex items-start p-4 rounded-xl border-2 lift disabled:cursor-default text-left w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7654A1] focus-visible:ring-offset-2 ";
               
               if (hasSubmitted) {
                 if (opt.isCorrect) {
@@ -88,7 +88,7 @@ export const QuizSession = ({ questions, onComplete, onExit }) => {
                 } else if (isSelected && !opt.isCorrect) {
                   optionClasses += "border-red-500 bg-red-50 z-10";
                 } else {
-                  optionClasses += "border-gray-200 opacity-50 cursor-default";
+                  optionClasses += "border-gray-200 opacity-50";
                 }
               } else {
                 if (isSelected) {
@@ -168,14 +168,14 @@ export const QuizSession = ({ questions, onComplete, onExit }) => {
               data-tour="quiz-submit"
               onClick={handleSubmit}
               disabled={!selectedOption}
-              className="w-full py-3.5 bg-[#7654A1] hover:bg-[#634488] disabled:bg-gray-200 disabled:text-gray-500 disabled:cursor-not-allowed text-white font-bold rounded-xl text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7654A1] focus-visible:ring-offset-2 flex items-center justify-center transition shadow-sm enabled:active:scale-[0.99]"
+              className="w-full py-3.5 bg-[#7654A1] hover:bg-[#634488] disabled:bg-gray-200 disabled:text-gray-500 text-white font-bold rounded-xl text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7654A1] focus-visible:ring-offset-2 flex items-center justify-center lift shadow-sm"
             >
               Submit Answer
             </button>
           ) : (
             <button
               onClick={handleNext}
-              className="group animate-rise-in w-full py-3.5 bg-[#7654A1] hover:bg-[#634488] text-white font-bold rounded-xl text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7654A1] focus-visible:ring-offset-2 flex items-center justify-center transition shadow-sm enabled:active:scale-[0.99]"
+              className="group animate-rise-in w-full py-3.5 bg-[#7654A1] hover:bg-[#634488] text-white font-bold rounded-xl text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7654A1] focus-visible:ring-offset-2 flex items-center justify-center lift shadow-sm"
             >
               {currentIndex < questions.length - 1 ? 'Next Question' : 'View Results'}
               <AppIcon name="ArrowRight" size={18} className="ml-2 animate-slide-in-right" />

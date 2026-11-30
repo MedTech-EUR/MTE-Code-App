@@ -9,6 +9,13 @@ Versions are internal application-release labels; they are independent of the pr
 
 ## [Unreleased]
 
+### Pointer cursor and hover lift everywhere — 2026-11-30
+
+- `index.css`: a zero-specificity `@layer base` rule ("POINTER") gives buttons, `summary`, `select`, `[role=button|switch|tab|menuitem|option]`, checkbox, radio, range, file and button-type inputs, labels wrapping a checkbox, radio or file input, `::file-selector-button` and the search box's clear button `cursor: pointer`; `:disabled` and `[aria-disabled=true]` get `not-allowed`. Tailwind 4's preflight no longer sets the pointer on buttons, so only the 27 elements with `cursor-pointer` showed it. Those classes, and the per-element `disabled:cursor-not-allowed`, are removed; `cursor-text`, `cursor-wait`, `cursor-zoom-out` and `cursor-col-resize` still override it.
+- New `lift` utility (`@utility`, Motion section): `translate: 0 -0.125rem` and a soft shadow on hover (`@media (hover: hover)`), `scale: 0.98` and `translate: 0` on `:active`, 300ms `--ease-out-soft` (100ms when pressed), never while disabled. The shadow is composed like Tailwind's `shadow-*`, so focus rings survive; `--lift-shadow` and `--lift-press` adjust it. `MenuTile` uses it with its own shadows and `--lift-press: 0.99`, so the Home tiles are unchanged. It replaces the ad-hoc `hover:-translate-y-0.5`, `hover:shadow-*`, `active:scale-[0.95–0.99]` and `transition-*` combinations on about 70 buttons, cards, chips and option labels in 22 components, and the tour launcher, tour buttons and tour lesson list (`@apply lift`). Quiz answers keep the arrow and stay still once answered (`disabled:cursor-default`). A search result lifts as one with its preview button (`lift` on the `<li>`, not while stale). The reader toolbar's Summary, Full text and Q&A switches get a white background on hover when off, so they lift like the toolbar's other buttons.
+- AGENTS.md, Standards: "Pointer and Lift" says which elements take `lift` and which don't.
+- `TPPTContent.tsx`: the empty result panel's hint is `text-gray-600` at normal weight, which passes the colour-contrast check (backlog item in `ranked_changed.md`, resolved).
+
 ### Guided tours — 2026-11-27
 
 - Added six task-based tours to the shared top bar. Each highlights the active control and follows the visitor through the actual reader or tool. The launcher supports reduced motion.

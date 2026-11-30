@@ -257,7 +257,7 @@ export const FullTextSection = ({
                                     const qaEl = document.getElementById(`qa-block-${id}`);
                                     if (qaEl) qaEl.scrollIntoView({ behavior: 'smooth' });
                                 }}
-                                className="text-xs font-semibold bg-purple-50 text-[#7654A1] hover:bg-purple-100 border border-purple-100/80 px-2 py-0.5 rounded-md flex items-center gap-1 transition-colors print:hidden"
+                                className="text-xs font-semibold bg-purple-50 text-[#7654A1] hover:bg-purple-100 border border-purple-100/80 px-2 py-0.5 rounded-md flex items-center gap-1 lift print:hidden"
                                 title={`Jump to ${section.qas.length} official Q&A guidance note${section.qas.length > 1 ? 's' : ''}`}
                             >
                                 <AppIcon name="HelpCircle" size={12} />

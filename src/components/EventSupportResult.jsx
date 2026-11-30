@@ -261,7 +261,7 @@ export default function EventSupportResult({ data, result, glossaryMap }) {
       {showConsiderations && (
         <>
           <details className="rounded-xl border border-slate-200 bg-white p-5 print:hidden">
-            <summary className="cursor-pointer font-semibold text-slate-800">Additional considerations</summary>
+            <summary className="font-semibold text-slate-800">Additional considerations</summary>
             <p className="mt-3 text-sm leading-relaxed text-slate-700" dangerouslySetInnerHTML={considerationsMarkup} />
           </details>
           <div className="hidden rounded-xl border border-slate-200 bg-white p-5 print:block">

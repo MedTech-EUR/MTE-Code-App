@@ -560,7 +560,7 @@ export const TPPTContent: React.FC<TPPTContentProps> = ({ onGoHome, practice = f
             <button
               onClick={() => fileInputRef.current?.click()}
               disabled={isExtracting}
-              className="flex items-center justify-center gap-2 text-xs font-bold text-[#634488] bg-[#634488]/10 hover:bg-[#634488]/20 px-4 py-2.5 rounded-xl border border-[#634488]/20 transition-all cursor-pointer shrink-0 disabled:opacity-50 min-w-[130px]"
+              className="flex items-center justify-center gap-2 text-xs font-bold text-[#634488] bg-[#634488]/10 hover:bg-[#634488]/20 px-4 py-2.5 rounded-xl border border-[#634488]/20 lift shrink-0 disabled:opacity-50 min-w-[130px]"
             >
               {isExtracting ? (
                 <AppIcon name="Loader2" size={14} className="animate-spin" />
@@ -610,7 +610,7 @@ export const TPPTContent: React.FC<TPPTContentProps> = ({ onGoHome, practice = f
               }, 100);
             }}
             disabled={!inputText.trim()}
-            className="mt-6 w-full flex items-center justify-center gap-2 py-3 px-4 bg-[#634488] hover:bg-[#533873] text-white rounded-xl font-bold transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-md hover:shadow-lg text-sm sm:text-base cursor-pointer"
+            className="mt-6 w-full flex items-center justify-center gap-2 py-3 px-4 bg-[#634488] hover:bg-[#533873] text-white rounded-xl font-bold lift disabled:opacity-50 shadow-md text-sm sm:text-base"
           >
             Parse Text to Sessions <AppIcon name="FileText" size={18} />
           </button>
@@ -637,7 +637,7 @@ export const TPPTContent: React.FC<TPPTContentProps> = ({ onGoHome, practice = f
             
             <button
               onClick={addSession}
-              className="flex items-center gap-1.5 text-xs font-bold text-[#007A86] hover:text-[#005F68] bg-[#0099A7]/10 px-3 py-1.5 rounded-xl border border-[#0099A7]/20 transition-all cursor-pointer shadow-sm"
+              className="flex items-center gap-1.5 text-xs font-bold text-[#007A86] hover:text-[#005F68] bg-[#0099A7]/10 px-3 py-1.5 rounded-xl border border-[#0099A7]/20 lift shadow-sm"
             >
               <AppIcon name="Plus" size={12} /> Add Session
             </button>
@@ -665,7 +665,7 @@ export const TPPTContent: React.FC<TPPTContentProps> = ({ onGoHome, practice = f
                   <button
                     type="button"
                     onClick={() => removeSession(session.id)}
-                    className="absolute top-4 right-4 text-gray-400 hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100 md:opacity-100 cursor-pointer"
+                    className="absolute top-4 right-4 text-gray-400 hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100 md:opacity-100"
                     title="Remove Session"
                     aria-label={`Remove session: ${session.title}`}
                   >
@@ -773,7 +773,7 @@ export const TPPTContent: React.FC<TPPTContentProps> = ({ onGoHome, practice = f
               <button
                 data-tour="tppt-calculate"
                 onClick={handleCalculate}
-                className="flex items-center justify-center gap-2 py-3 px-8 bg-[#634488] hover:bg-[#533873] text-white rounded-full font-extrabold text-base sm:text-lg hover:shadow-md transition-all cursor-pointer shadow-sm active:scale-[0.98]"
+                className="flex items-center justify-center gap-2 py-3 px-8 bg-[#634488] hover:bg-[#533873] text-white rounded-full font-extrabold text-base sm:text-lg lift shadow-sm"
               >
                 <AppIcon name="Calculator" size={18} /> Calculate Eligibility
               </button>
@@ -789,7 +789,7 @@ export const TPPTContent: React.FC<TPPTContentProps> = ({ onGoHome, practice = f
                 <AppIcon name="Calculator" size={28} />
               </div>
               <p className="font-bold text-sm text-gray-600">Your result will appear here</p>
-              <p className="text-xs mt-1 max-w-xs font-light leading-relaxed">Import the agenda, review the sessions and select Calculate Eligibility.</p>
+              <p className="text-xs mt-1 max-w-xs leading-relaxed text-gray-600">Import the agenda, review the sessions and select Calculate Eligibility.</p>
             </div>
           )}
 
@@ -884,7 +884,7 @@ export const TPPTContent: React.FC<TPPTContentProps> = ({ onGoHome, practice = f
                             <button 
                               key={opt} 
                               onClick={() => setQVenue(opt)} 
-                              className={`px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all border cursor-pointer ${
+                              className={`px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm lift border ${
                                 qVenue === opt 
                                   ? 'bg-[#634488] border-[#634488] text-white shadow-md' 
                                   : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50 hover:border-gray-300'
@@ -910,7 +910,7 @@ export const TPPTContent: React.FC<TPPTContentProps> = ({ onGoHome, practice = f
                             <button 
                               key={opt} 
                               onClick={() => setQStandalone(opt)} 
-                              className={`px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all border cursor-pointer ${
+                              className={`px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm lift border ${
                                 qStandalone === opt 
                                   ? 'bg-[#634488] border-[#634488] text-white shadow-md' 
                                   : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50 hover:border-gray-300'
@@ -936,7 +936,7 @@ export const TPPTContent: React.FC<TPPTContentProps> = ({ onGoHome, practice = f
                             <button 
                               key={opt} 
                               onClick={() => setQSize(opt)} 
-                              className={`px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all border cursor-pointer ${
+                              className={`px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm lift border ${
                                 qSize === opt 
                                   ? 'bg-[#634488] border-[#634488] text-white shadow-md' 
                                   : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50 hover:border-gray-300'
@@ -1001,7 +1001,7 @@ export const TPPTContent: React.FC<TPPTContentProps> = ({ onGoHome, practice = f
                    preparePdfExport();
                    setShowExportModal(true);
                  }}
-                 className="flex items-center justify-center gap-2.5 px-8 py-4 bg-gray-900 hover:bg-gray-800 text-white rounded-2xl font-bold text-base transition-all shadow-md hover:shadow-lg active:scale-[0.98] cursor-pointer"
+                 className="flex items-center justify-center gap-2.5 px-8 py-4 bg-gray-900 hover:bg-gray-800 text-white rounded-2xl font-bold text-base lift shadow-md"
                >
                  <AppIcon name="Download" size={20} />
                  Export Assessment to PDF
@@ -1039,7 +1039,7 @@ export const TPPTContent: React.FC<TPPTContentProps> = ({ onGoHome, practice = f
                 ref={parseWarningCloseRef}
                 type="button"
                 onClick={closeParseWarning}
-                className="px-6 py-2.5 rounded-xl font-bold text-sm text-white bg-[#634488] hover:bg-[#533873] transition-all cursor-pointer shadow-md hover:shadow-lg"
+                className="px-6 py-2.5 rounded-xl font-bold text-sm text-white bg-[#634488] hover:bg-[#533873] lift shadow-md"
               >
                 Close
               </button>
@@ -1114,7 +1114,7 @@ export const TPPTContent: React.FC<TPPTContentProps> = ({ onGoHome, practice = f
               <button
                 type="button"
                 onClick={closeExportModal}
-                className="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-gray-500 hover:text-gray-700 bg-gray-100 hover:bg-gray-200 transition-all cursor-pointer"
+                className="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-gray-500 hover:text-gray-700 bg-gray-100 hover:bg-gray-200 lift"
               >
                 Cancel
               </button>
@@ -1123,7 +1123,7 @@ export const TPPTContent: React.FC<TPPTContentProps> = ({ onGoHome, practice = f
                   await handleExportPDF(eventNameInput);
                 }}
                 disabled={isExporting || isPreparingExport || !pdfExportRuntime}
-                className="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#634488] hover:bg-[#533873] shadow-md hover:shadow-lg transition-all cursor-pointer disabled:opacity-60 disabled:cursor-wait flex items-center gap-2"
+                className="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#634488] hover:bg-[#533873] shadow-md lift disabled:opacity-60 disabled:cursor-wait flex items-center gap-2"
               >
                 {(isPreparingExport || isExporting) && <AppIcon name="Loader2" size={14} className="animate-spin" />}
                 {isPreparingExport ? 'Preparing...' : isExporting ? 'Creating...' : exportDownloadUrl ? 'Create Again' : 'Export PDF'}

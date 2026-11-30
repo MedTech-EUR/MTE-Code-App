@@ -64,6 +64,39 @@
   }
 }
 
+/* POINTER. Everything a visitor can click or tap shows the hand: buttons (Tailwind 4 leaves
+   them with the arrow), switches, glossary terms, disclosure summaries, dropdowns, checkboxes,
+   radio buttons and sliders, and the labels around them. Links already have it. So components
+   don't add cursor-pointer; a cursor-* class still overrides this where another cursor says
+   more: the text cursor on text you can edit, "wait" while busy, the resize arrows on a pane's
+   edge. A disabled control shows "not allowed". Zero specificity, so the disabled rule wins. */
+@layer base {
+  :where(button, summary, select, [role="button"], [role="switch"], [role="tab"], [role="menuitem"], [role="option"]),
+  :where(input:is([type="button"], [type="submit"], [type="reset"], [type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"])) {
+    cursor: pointer;
+  }
+
+  :where(label:has(input:is([type="checkbox"], [type="radio"], [type="file"]))) {
+    cursor: pointer;
+  }
+
+  ::file-selector-button {
+    cursor: pointer;
+  }
+
+  ::-webkit-search-cancel-button {
+    cursor: pointer;
+  }
+
+  :where(:disabled, [aria-disabled="true"]) {
+    cursor: not-allowed;
+  }
+
+  :where(label:has(input:disabled)) {
+    cursor: not-allowed;
+  }
+}
+
 /* While a pane's edge is dragged, keep the resize cursor everywhere and don't select text. */
 .pane-resizing,
 .pane-resizing * {
@@ -309,14 +342,45 @@ body {
                            Home page's search bar hands a search over).
    stagger                 on a list: its items rise in one after another.
    skeleton                a loading placeholder with a soft sheen.
+   lift                    on what can be pressed: it rises under the pointer and settles back
+                           as it is pressed (below).
 
    Page changes also cross-fade (utils/viewTransition.js, the View Transitions API): the
    header and the sidebar stay where they are while the old page fades out over the new one.
    With the system's "Reduce motion" setting all of this is instant. */
 
+/* LIFT: what can be pressed rises 2px under the pointer, with a soft shadow, and settles back,
+   slightly smaller, while it is pressed. The Home page's tiles set the motion; every button,
+   card, chip and option that is drawn as a box takes it, so the whole app answers the pointer
+   the same way. Rows of a list, links in text, small icon buttons (×, ☰) and form fields don't:
+   they change colour instead, as the Home page's rows and links do (AGENTS.md, "Motion").
+   Nothing moves while the control is disabled. A large card sets its own --lift-shadow and
+   --lift-press. Give the element no transition-*, hover:shadow-*, translate-* or scale-* of
+   its own: those would fight this. The shadow keeps any focus ring (it is built like
+   Tailwind's shadow-* utilities). */
+@utility lift {
+  transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, opacity, box-shadow, translate, scale;
+  transition-duration: 300ms;
+  transition-timing-function: var(--ease-out-soft);
+
+  @media (hover: hover) {
+    &:hover:not(:disabled, [aria-disabled="true"]) {
+      translate: 0 -0.125rem;
+      --tw-shadow: var(--lift-shadow, 0 8px 18px -10px rgb(15 23 42 / 0.35));
+      box-shadow: var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000), var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+    }
+  }
+
+  &:active:not(:disabled, [aria-disabled="true"]) {
+    translate: 0 0;
+    scale: var(--lift-press, 0.98);
+    transition-duration: 100ms;
+  }
+}
+
 /* The tour launcher gently draws attention three times, then keeps a compact footprint. */
 .tour-launch {
-  @apply inline-flex shrink-0 items-center justify-center rounded-full border border-[#9ebfc2] bg-[#edf7f7] text-[#006771] font-semibold;
+  @apply lift inline-flex shrink-0 items-center justify-center rounded-full border border-[#9ebfc2] bg-[#edf7f7] text-[#006771] font-semibold;
   min-width: 2.25rem;
   min-height: 2.25rem;
   padding-inline: .5rem;
@@ -355,12 +419,12 @@ body {
 .tour-meta { @apply flex items-center justify-between gap-3 text-xs font-semibold text-[#006771]; }
 .tour-close { @apply grid size-8 shrink-0 place-items-center rounded-full bg-slate-100 text-slate-700; }
 .tour-primary, .tour-link { @apply rounded-lg px-3 py-2 text-sm font-semibold; }
-.tour-primary { @apply mt-3 bg-[#006c75] text-white; }
+.tour-primary { @apply lift mt-3 bg-[#006c75] text-white; }
 .tour-link { @apply text-[#006771] underline; }
 .tour-buttons { @apply mt-3 flex items-center gap-3; }
 .tour-buttons .tour-primary { @apply m-0; }
 .tour-lessons { @apply mt-4 grid gap-1.5; }
-.tour-lessons button { @apply flex items-center gap-2.5 rounded-lg border border-slate-200 p-3 text-left text-sm font-semibold text-[#006771] hover:bg-teal-50; }
+.tour-lessons button { @apply lift flex items-center gap-2.5 rounded-lg border border-slate-200 p-3 text-left text-sm font-semibold text-[#006771] hover:bg-teal-50; }
 .tour-lessons button span { @apply flex-1; }
 .tour-layer { @apply pointer-events-none fixed inset-0 z-[200] overflow-hidden; }
 .tour-shade { @apply absolute inset-0; }

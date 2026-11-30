@@ -143,7 +143,7 @@ const WelcomeCard = ({ searchTerm = '', onSearchChange, onSearchSubmit }) => (
             value={searchTerm}
             onChange={(event) => onSearchChange(event.target.value)}
             placeholder="Search the Code, its Q&As and definitions"
-            className="h-full min-w-0 flex-1 truncate bg-transparent text-[0.9375rem] text-gray-900 placeholder:text-gray-500 focus:outline-none [&::-webkit-search-cancel-button]:cursor-pointer"
+            className="h-full min-w-0 flex-1 truncate bg-transparent text-[0.9375rem] text-gray-900 placeholder:text-gray-500 focus:outline-none"
           />
           {searchTerm.trim() && (
             <kbd aria-hidden="true" className="hidden shrink-0 rounded-md border border-b-2 border-gray-200 bg-gray-50 px-2 py-0.5 font-sans text-xs font-semibold text-gray-500 lg:inline-block">

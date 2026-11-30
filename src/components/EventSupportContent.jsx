@@ -35,8 +35,8 @@ const CVS_INTROS = {
 const CVS_INTRO_NATIONAL = 'You expect a national Event. Check whether it has been submitted to CVS anyway: a CVS record suggests that the organiser or another Member Company expects Delegates from more than one country.';
 const CVS_INTRO_NOT_NEEDED = 'This support does not need a CVS decision on your answers. If the Event is in CVS, check its status anyway: your answer says what it means.';
 
-const primary = 'inline-flex items-center justify-center gap-2 rounded-xl bg-[#7654A1] px-5 py-3 text-sm font-semibold text-white shadow-sm transition enabled:hover:bg-[#634488] enabled:hover:shadow-md enabled:active:scale-[0.98] disabled:opacity-40';
-const secondary = 'inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-600 transition enabled:hover:border-[#7654A1] enabled:hover:text-[#634488] enabled:active:scale-[0.98] disabled:opacity-40';
+const primary = 'inline-flex items-center justify-center gap-2 rounded-xl bg-[#7654A1] px-5 py-3 text-sm font-semibold text-white shadow-sm lift enabled:hover:bg-[#634488] disabled:opacity-40';
+const secondary = 'inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-600 lift enabled:hover:border-[#7654A1] enabled:hover:text-[#634488] disabled:opacity-40';
 // Code references in the checker's text ("Chapter 4, Section 3") look like the reader's.
 const LINK_STYLES = '[&_a.cross-reference]:text-[#007A86] [&_a.cross-reference]:underline [&_a.cross-reference]:underline-offset-2 [&_a.cross-reference]:decoration-[#0099A7]/50 [&_a.cross-reference:hover]:text-[#7654A1] print:[&_a.cross-reference]:text-inherit print:[&_a.cross-reference]:no-underline';
 
@@ -68,7 +68,7 @@ function Question({ question, answers, onChange, glossaryMap }) {
             return (
               <label
                 key={value}
-                className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 text-sm transition-colors ${selected ? 'border-[#7654A1] bg-purple-50 text-[#634488]' : 'border-slate-200 bg-white text-slate-700 hover:border-purple-300'}`}
+                className={`flex items-start gap-3 rounded-xl border p-4 text-sm lift ${selected ? 'border-[#7654A1] bg-purple-50 text-[#634488]' : 'border-slate-200 bg-white text-slate-700 hover:border-purple-300'}`}
               >
                 <input
                   type={multi ? 'checkbox' : 'radio'}
@@ -98,7 +98,7 @@ function ConditionList({ conditions, answers, onChange, glossaryMap }) {
           <legend className="mb-3 text-sm leading-relaxed text-slate-700" dangerouslySetInnerHTML={markup[index]} />
           <div className="flex flex-wrap gap-3">
             {condition.options.map(([value, label]) => (
-              <label key={value} className={`flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-xs transition ${answers[condition.id] === value ? 'bg-purple-50 text-[#634488] ring-1 ring-[#7654A1]' : 'bg-slate-50 text-slate-700'}`}>
+              <label key={value} className={`flex items-center gap-2 rounded-lg px-3 py-2 text-xs lift ${answers[condition.id] === value ? 'bg-purple-50 text-[#634488] ring-1 ring-[#7654A1]' : 'bg-slate-50 text-slate-700'}`}>
                 <input type="radio" name={condition.id} checked={answers[condition.id] === value} onChange={() => onChange(condition.id, value)} className="accent-[#7654A1]" />
                 {label}
               </label>
@@ -358,7 +358,7 @@ export default function EventSupportContent({ onBack, scrollRef, glossaryMap, on
                         data-tour="support-activity"
                         type="button"
                         onClick={() => choose(item.id)}
-                        className="group flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-sm transition duration-300 ease-out-soft hover:-translate-y-0.5 hover:border-[#7654A1] hover:shadow-md active:translate-y-0 active:scale-[0.99]"
+                        className="group flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-sm lift hover:border-[#7654A1]"
                       >
                         <span className="mt-1 rounded-lg bg-purple-50 p-2 text-[#7654A1]">
                           <AppIcon name={item.id.startsWith('grant') ? 'Gift' : group.id === 'event' ? 'Compass' : 'FileText'} size={20} />
@@ -474,7 +474,7 @@ export default function EventSupportContent({ onBack, scrollRef, glossaryMap, on
               {eventQuestions.length > 0 && (
                 <>
                   <details className="mt-6 rounded-xl border border-slate-200 bg-white p-5 print:hidden">
-                    <summary className="cursor-pointer text-sm font-semibold text-slate-800">Your answers</summary>
+                    <summary className="text-sm font-semibold text-slate-800">Your answers</summary>
                     <AnswerFacts questions={eventQuestions} answers={answers} />
                   </details>
                   <div className="hidden print:block">
@@ -502,7 +502,7 @@ export default function EventSupportContent({ onBack, scrollRef, glossaryMap, on
                       const candidate = evaluateEventSupport(data, updateEventAnswer(data, answers, 'activity', item.id), lookup.status);
                       const tone = candidate.outcome.startsWith('not-permitted') ? 'text-red-700' : candidate.outcome.startsWith('permitted') ? 'text-teal-800' : 'text-amber-800';
                       return (
-                        <button key={item.id} type="button" onClick={() => choose(item.id)} className="rounded-xl border border-slate-200 bg-white p-5 text-left hover:border-[#7654A1]">
+                        <button key={item.id} type="button" onClick={() => choose(item.id)} className="rounded-xl border border-slate-200 bg-white p-5 text-left lift hover:border-[#7654A1]">
                           <strong className="block text-sm text-slate-800">{item.label}</strong>
                           <span className={`mt-2 block text-xs font-semibold ${tone}`}>{data.outcomes[candidate.outcome]}</span>
                           {candidate.cvsRequirement === 'required' && <span className="mt-1 block text-xs text-slate-500">Needs a positive CVS decision.</span>}

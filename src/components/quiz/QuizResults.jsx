@@ -88,7 +88,7 @@ export const QuizResults = ({ results, onRestart, onExit, config }) => {
           <div className="no-print flex flex-col sm:flex-row gap-3 justify-center">
             <button
               onClick={handleShare}
-              className="px-6 py-3 bg-white border border-gray-300 hover:border-[#7654A1] hover:text-[#7654A1] text-gray-800 font-bold rounded-xl flex items-center justify-center transition active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7654A1] focus-visible:ring-offset-2"
+              className="px-6 py-3 bg-white border border-gray-300 hover:border-[#7654A1] hover:text-[#7654A1] text-gray-800 font-bold rounded-xl flex items-center justify-center lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7654A1] focus-visible:ring-offset-2"
             >
               {copied ? (
                 <><AppIcon name="Check" size={18} className="mr-2 text-green-600" /> Copied!</>
@@ -98,7 +98,7 @@ export const QuizResults = ({ results, onRestart, onExit, config }) => {
             </button>
             <button
               onClick={onRestart}
-              className="px-6 py-3 bg-[#7654A1] hover:bg-[#634488] text-white font-bold rounded-xl flex items-center justify-center transition shadow-sm active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7654A1] focus-visible:ring-offset-2"
+              className="px-6 py-3 bg-[#7654A1] hover:bg-[#634488] text-white font-bold rounded-xl flex items-center justify-center lift shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7654A1] focus-visible:ring-offset-2"
             >
               <AppIcon name="RotateCcw" size={18} className="mr-2" /> Try Again
             </button>

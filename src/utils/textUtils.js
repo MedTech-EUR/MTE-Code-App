@@ -136,7 +136,7 @@ const getGlossaryMatcher = (glossaryMap) => {
 // Terms are not linked inside links, headings or buttons.
 const UNLINKED_ELEMENT_TAG = /^<(\/?)(a|button|h[1-6])\b/i;
 
-const GLOSSARY_TERM_CLASSES = 'glossary-term text-[#60269e] underline decoration-dotted underline-offset-4 cursor-pointer hover:bg-[#7654A1]/10 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#7654A1] transition-colors rounded print:text-inherit print:no-underline';
+const GLOSSARY_TERM_CLASSES = 'glossary-term text-[#60269e] underline decoration-dotted underline-offset-4 hover:bg-[#7654A1]/10 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#7654A1] transition-colors rounded print:text-inherit print:no-underline';
 
 // Links each glossary term at its first occurrence only. Pass the same `linkedTerms` set for
 // every block of a section so a term already linked earlier in the section stays plain text.

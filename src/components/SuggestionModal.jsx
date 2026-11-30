@@ -255,7 +255,7 @@ export const SuggestionModal = ({ isOpen, onClose }) => {
             <button
               type="button"
               onClick={handleCopyClipboard}
-              className="px-4 py-2.5 text-xs font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-xl transition-colors flex items-center justify-center gap-1.5"
+              className="px-4 py-2.5 text-xs font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-xl lift flex items-center justify-center gap-1.5"
               title="Copy formatted text for webmail users"
             >
               <AppIcon name="Copy" size={15} />
@@ -264,7 +264,7 @@ export const SuggestionModal = ({ isOpen, onClose }) => {
 
             <button
               type="submit"
-              className="px-5 py-2.5 text-xs font-bold text-white bg-amber-600 hover:bg-amber-700 rounded-xl shadow-sm transition-colors flex items-center justify-center gap-2"
+              className="px-5 py-2.5 text-xs font-bold text-white bg-amber-600 hover:bg-amber-700 rounded-xl shadow-sm lift flex items-center justify-center gap-2"
             >
               <AppIcon name="Send" size={15} />
               <span>Open Email Draft</span>

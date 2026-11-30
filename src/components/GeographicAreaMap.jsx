@@ -355,7 +355,7 @@ export default function GeographicAreaMap() {
               <button
                 type="button"
                 onClick={close}
-                className={`absolute left-3 top-3 inline-flex items-center gap-1 rounded-lg border border-[#7654A1] bg-white px-3 py-1.5 text-sm font-semibold text-[#7654A1] shadow-sm transition-opacity duration-300 hover:bg-[#7654A1] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7654A1] ${settled ? 'opacity-100' : 'opacity-0'}`}
+                className={`absolute left-3 top-3 inline-flex items-center gap-1 rounded-lg border border-[#7654A1] bg-white px-3 py-1.5 text-sm font-semibold text-[#7654A1] shadow-sm lift hover:bg-[#7654A1] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7654A1] ${settled ? 'opacity-100' : 'opacity-0'}`}
               >
                 <AppIcon name="ChevronLeft" size={16} />
                 Whole map

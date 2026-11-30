@@ -26,7 +26,7 @@ export default function CvsEventLookup({ lookup }) {
               </div>
             ))}
           </div>
-          <button type="submit" disabled={busy === 'search' || !filters.name.trim()} className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#7654A1] px-5 py-3 text-sm font-semibold text-white shadow-sm transition enabled:hover:bg-[#634488] enabled:hover:shadow-md enabled:active:scale-[0.98] disabled:opacity-50">
+          <button type="submit" disabled={busy === 'search' || !filters.name.trim()} className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#7654A1] px-5 py-3 text-sm font-semibold text-white shadow-sm lift enabled:hover:bg-[#634488] disabled:opacity-50">
             <AppIcon name={busy === 'search' ? 'Loader2' : 'Search'} size={18} className={busy === 'search' ? 'animate-spin' : ''} />
             {busy === 'search' ? 'Searching CVS…' : 'Search CVS'}
           </button>
@@ -49,7 +49,7 @@ export default function CvsEventLookup({ lookup }) {
             <legend className="mb-3 text-lg font-semibold text-slate-800">Events found in CVS ({search.results.length})</legend>
             {search.mayBeLimited && <p className="mb-3 text-sm text-amber-800">CVS shows at most 50 Events per search. If yours is missing, narrow the name, country or dates.</p>}
             {search.results.map((event) => (
-              <label key={event.emtId} className={`flex cursor-pointer items-start gap-3 rounded-xl border bg-white p-4 transition-colors hover:border-[#7654A1]/60 ${selected?.emtId === event.emtId ? 'border-[#7654A1]' : 'border-slate-200'}`}>
+              <label key={event.emtId} className={`flex items-start gap-3 rounded-xl border bg-white p-4 lift hover:border-[#7654A1]/60 ${selected?.emtId === event.emtId ? 'border-[#7654A1]' : 'border-slate-200'}`}>
                 <input type="radio" name="cvs-event" value={event.emtId} checked={selected?.emtId === event.emtId} onChange={() => selectEvent(event)} className="mt-1 accent-[#7654A1]" />
                 <span>
                   <span className="block font-semibold text-slate-800">{event.name}</span>

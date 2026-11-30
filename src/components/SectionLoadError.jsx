@@ -15,7 +15,7 @@ export const SectionLoadError = ({ sectionName, onGoHome }) => (
         <button
           type="button"
           onClick={() => window.location.reload()}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold text-white bg-[#7654A1] hover:bg-[#634488] transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold text-white bg-[#7654A1] hover:bg-[#634488] lift"
         >
           <AppIcon name="RotateCcw" size={16} />
           Reload
@@ -23,7 +23,7 @@ export const SectionLoadError = ({ sectionName, onGoHome }) => (
         <button
           type="button"
           onClick={onGoHome}
-          className="px-4 py-2 rounded-xl text-sm font-bold text-gray-700 bg-gray-100 hover:bg-gray-200 transition-colors"
+          className="px-4 py-2 rounded-xl text-sm font-bold text-gray-700 bg-gray-100 hover:bg-gray-200 lift"
         >
           Back to Home
         </button>

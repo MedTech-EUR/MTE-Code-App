@@ -31,7 +31,7 @@ export const siteName = (href) => new URL(href).hostname.replace(/^www\./, '');
  * An entry with `href` opens another site in a new tab; the others call `onClick`.
  */
 const MenuAction = ({ onClick, href, children, tourId }) => {
-  const className = 'cursor-pointer text-left outline-none after:absolute after:inset-0';
+  const className = 'text-left outline-none after:absolute after:inset-0';
   if (href) {
     return (
       <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
@@ -72,10 +72,10 @@ export const MenuTile = ({
 }) => (
   <Element
     style={accentStyle(accent)}
-    className={`group relative flex flex-col justify-between gap-6 rounded-xl border p-6 transition-[background-color,border-color,box-shadow,translate,scale] duration-300 ease-out-soft hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] active:duration-100 has-[h2>:focus-visible,h3>:focus-visible]:ring-2 has-[h2>:focus-visible,h3>:focus-visible]:ring-[var(--accent)] has-[h2>:focus-visible,h3>:focus-visible]:ring-offset-2 @xl:min-h-[13rem] @xl:gap-8 @2xl:p-7 print:min-h-0 print:border-gray-300 print:bg-transparent print:text-gray-900 ${
+    className={`group relative flex flex-col justify-between gap-6 rounded-xl border p-6 lift [--lift-press:0.99] has-[h2>:focus-visible,h3>:focus-visible]:ring-2 has-[h2>:focus-visible,h3>:focus-visible]:ring-[var(--accent)] has-[h2>:focus-visible,h3>:focus-visible]:ring-offset-2 @xl:min-h-[13rem] @xl:gap-8 @2xl:p-7 print:min-h-0 print:border-gray-300 print:bg-transparent print:text-gray-900 ${
       filled
-        ? 'border-transparent bg-[var(--accent-text)] text-white shadow-[0_1px_2px_rgb(15_23_42/0.08)] hover:bg-[color-mix(in_srgb,var(--accent-text)_90%,black)] hover:shadow-[0_18px_40px_-18px_color-mix(in_srgb,var(--accent-text)_70%,transparent)]'
-        : 'border-gray-200 bg-white text-gray-900 shadow-[0_1px_2px_rgb(15_23_42/0.04)] hover:border-[var(--accent)] hover:shadow-[0_18px_40px_-20px_rgb(15_23_42/0.22)]'
+        ? 'border-transparent bg-[var(--accent-text)] text-white shadow-[0_1px_2px_rgb(15_23_42/0.08)] hover:bg-[color-mix(in_srgb,var(--accent-text)_90%,black)] [--lift-shadow:0_18px_40px_-18px_color-mix(in_srgb,var(--accent-text)_70%,transparent)]'
+        : 'border-gray-200 bg-white text-gray-900 shadow-[0_1px_2px_rgb(15_23_42/0.04)] hover:border-[var(--accent)] [--lift-shadow:0_18px_40px_-20px_rgb(15_23_42/0.22)]'
     } ${className}`}
   >
     <div className="flex items-start justify-between gap-4" aria-hidden={note ? undefined : 'true'}>

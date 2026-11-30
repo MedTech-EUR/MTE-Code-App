@@ -63,10 +63,10 @@ export default function EventSupportAgenda({ sessions = [], onChange }) {
         />
       </label>
       <div className="flex flex-wrap gap-3">
-        <button type="button" disabled={busy || !text.trim()} onClick={() => changeSessions(parseTpptSessions(text))} className="rounded-lg bg-[#7654A1] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">
+        <button type="button" disabled={busy || !text.trim()} onClick={() => changeSessions(parseTpptSessions(text))} className="rounded-lg bg-[#7654A1] px-4 py-2 text-sm font-semibold text-white lift disabled:opacity-50">
           Read the agenda
         </button>
-        <label className="cursor-pointer rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold">
+        <label className="lift rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-semibold">
           {busy ? 'Reading the PDF…' : 'Import a PDF'}
           <input className="mt-1 block max-w-52 text-xs" type="file" accept="application/pdf" disabled={busy} onChange={importPdf} />
         </label>

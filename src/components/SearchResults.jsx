@@ -139,7 +139,7 @@ const ResultRow = ({
   const snippetNodes = renderSnippetText(hit.snippet);
 
   return (
-    <li className="relative">
+    <li className={`relative rounded-xl ${isStale ? '' : 'lift'}`}>
       <button
         type="button"
         disabled={isStale}

@@ -83,7 +83,7 @@ const TileSearch = ({ label, placeholder, onSearch }) => {
       </div>
       <button
         type="submit"
-        className="shrink-0 cursor-pointer rounded-lg bg-[#007A86] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#00656F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0099A7] focus-visible:ring-offset-2"
+        className="shrink-0 rounded-lg bg-[#007A86] px-4 py-2 text-sm font-semibold text-white lift hover:bg-[#00656F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0099A7] focus-visible:ring-offset-2"
       >
         Search
       </button>

@@ -81,7 +81,7 @@ export const QuizConfig = ({ onStart }) => {
               availableChapters.map(ch => (
                 <label
                   key={ch.id}
-                  className={`flex items-center gap-4 p-4 rounded-xl border cursor-pointer transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#7654A1] has-[:focus-visible]:ring-offset-2 ${
+                  className={`flex items-center gap-4 p-4 rounded-xl border lift has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#7654A1] has-[:focus-visible]:ring-offset-2 ${
                     selectedChapters.includes(ch.id)
                     ? 'border-[#7654A1]/60 bg-[#7654A1]/5'
                     : 'border-gray-200 hover:border-gray-300 hover:bg-gray-50'
@@ -131,7 +131,7 @@ export const QuizConfig = ({ onStart }) => {
                 max={selectedQuestionCount || 1}
                 value={questionLimit}
                 onChange={(e) => setQuestionLimit(parseInt(e.target.value))}
-                className="w-full h-2 bg-gray-200 rounded-lg cursor-pointer accent-[#7654A1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7654A1] focus-visible:ring-offset-4"
+                className="w-full h-2 bg-gray-200 rounded-lg accent-[#7654A1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7654A1] focus-visible:ring-offset-4"
                 disabled={selectedQuestionCount === 0}
               />
               <div className="flex justify-between text-xs text-gray-500 mt-2">
@@ -145,7 +145,7 @@ export const QuizConfig = ({ onStart }) => {
             data-tour="quiz-start"
             onClick={handleStart}
             disabled={selectedChapters.length === 0 || selectedQuestionCount === 0}
-            className="w-full no-print py-3.5 bg-[#7654A1] hover:bg-[#634488] disabled:bg-gray-200 disabled:text-gray-500 disabled:cursor-not-allowed text-white font-bold rounded-xl text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7654A1] focus-visible:ring-offset-2 flex items-center justify-center transition shadow-sm enabled:active:scale-[0.99] group"
+            className="w-full no-print py-3.5 bg-[#7654A1] hover:bg-[#634488] disabled:bg-gray-200 disabled:text-gray-500 text-white font-bold rounded-xl text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7654A1] focus-visible:ring-offset-2 flex items-center justify-center lift shadow-sm group"
           >
             Start Quiz
             <AppIcon name="ArrowRight" size={18} className="ml-2 transition-transform duration-300 ease-out-soft group-enabled:group-hover:translate-x-1" />

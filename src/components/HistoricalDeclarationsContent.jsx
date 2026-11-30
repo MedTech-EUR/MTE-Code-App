@@ -353,7 +353,7 @@ export const HistoricalDeclarationsContent = ({ onNavigateTransparencyHome }) =>
                   type="button"
                   key={item.id}
                   onClick={() => fetchDeclarationDetail(item.id)}
-                  className="text-left bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-[#0099A7] hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 ease-out-soft active:translate-y-0 active:scale-[0.99]"
+                  className="text-left bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-[#0099A7] lift"
                 >
                   <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-4">
                     <div>
@@ -386,7 +386,7 @@ export const HistoricalDeclarationsContent = ({ onNavigateTransparencyHome }) =>
                 type="button"
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                 disabled={page === 1}
-                className="inline-flex items-center gap-1 px-4 py-2 border border-slate-200 rounded-xl transition disabled:opacity-30 enabled:hover:bg-slate-50 enabled:active:scale-[0.97]"
+                className="inline-flex items-center gap-1 px-4 py-2 border border-slate-200 rounded-xl lift disabled:opacity-30 enabled:hover:bg-slate-50"
               >
                 <AppIcon name="ChevronLeft" size={14} />
                 Previous
@@ -395,7 +395,7 @@ export const HistoricalDeclarationsContent = ({ onNavigateTransparencyHome }) =>
                 type="button"
                 onClick={() => setPage((p) => p + 1)}
                 disabled={page >= totalPages}
-                className="inline-flex items-center gap-1 px-4 py-2 bg-[#7654A1] text-white rounded-xl transition disabled:opacity-30 enabled:hover:bg-[#634488] enabled:active:scale-[0.97]"
+                className="inline-flex items-center gap-1 px-4 py-2 bg-[#7654A1] text-white rounded-xl lift disabled:opacity-30 enabled:hover:bg-[#634488]"
               >
                 Next
                 <AppIcon name="ChevronRight" size={14} />
@@ -511,7 +511,7 @@ export const HistoricalDeclarationsContent = ({ onNavigateTransparencyHome }) =>
               <button
                 type="button"
                 onClick={closeModal}
-                className="px-6 py-2 bg-slate-200 text-slate-700 rounded-xl hover:bg-slate-300 transition-colors font-medium"
+                className="px-6 py-2 bg-slate-200 text-slate-700 rounded-xl hover:bg-slate-300 lift font-medium"
               >
                 Close
               </button>

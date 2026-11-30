@@ -108,7 +108,7 @@ export const Header = ({
             <button
               type="button"
               onClick={() => setSuggestionModalOpen(true)}
-              className="h-9 md:h-auto px-2.5 md:px-3 md:py-1.5 text-xs font-bold rounded-lg transition-all active:scale-95 flex items-center gap-1 md:gap-2 text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200/80 shadow-sm"
+              className="h-9 md:h-auto px-2.5 md:px-3 md:py-1.5 text-xs font-bold rounded-lg lift flex items-center gap-1 md:gap-2 text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200/80 shadow-sm"
               title="Send a Suggestion"
               aria-label="Send a suggestion"
               aria-haspopup="dialog"
@@ -123,10 +123,10 @@ export const Header = ({
               <button
                 type="button"
                 onClick={() => setShowSummary(!showSummary)}
-                className={`hidden md:flex px-3 py-1.5 text-xs font-bold rounded-lg transition-all active:scale-95 items-center gap-2 h-full ${
+                className={`hidden md:flex px-3 py-1.5 text-xs font-bold rounded-lg lift items-center gap-2 h-full ${
                   showSummary
                     ? 'bg-white text-[#7654A1] shadow-sm'
-                    : 'text-gray-400 hover:text-gray-600'
+                    : 'text-gray-400 hover:bg-white hover:text-gray-600'
                 }`}
                 title="Toggle Summary"
                 aria-pressed={showSummary}
@@ -140,10 +140,10 @@ export const Header = ({
               <button
                 type="button"
                 onClick={() => setShowFullText(!showFullText)}
-                className={`hidden md:flex px-3 py-1.5 text-xs font-bold rounded-lg transition-all active:scale-95 items-center gap-2 h-full ${
+                className={`hidden md:flex px-3 py-1.5 text-xs font-bold rounded-lg lift items-center gap-2 h-full ${
                   showFullText
                     ? 'bg-white text-[#7654A1] shadow-sm'
-                    : 'text-gray-400 hover:text-gray-600'
+                    : 'text-gray-400 hover:bg-white hover:text-gray-600'
                 }`}
                 title="Toggle Full Text"
                 aria-pressed={showFullText}
@@ -157,10 +157,10 @@ export const Header = ({
               <button
                 type="button"
                 onClick={() => setShowQA(!showQA)}
-                className={`hidden md:flex px-3 py-1.5 text-xs font-bold rounded-lg transition-all active:scale-95 items-center gap-2 h-full ${
+                className={`hidden md:flex px-3 py-1.5 text-xs font-bold rounded-lg lift items-center gap-2 h-full ${
                   showQA
                     ? 'bg-white text-[#7654A1] shadow-sm'
-                    : 'text-gray-400 hover:text-gray-600'
+                    : 'text-gray-400 hover:bg-white hover:text-gray-600'
                 }`}
                 title="Toggle Q&A"
                 aria-pressed={showQA}
@@ -177,7 +177,7 @@ export const Header = ({
                 ref={readerTriggerRef}
                 type="button"
                 onClick={() => setReaderOpen((v) => !v)}
-                className="h-9 md:h-auto px-2.5 md:px-3 md:py-1.5 text-[13px] md:text-xs font-bold rounded-lg transition-all active:scale-95 flex items-center gap-1.5 bg-white text-[#7654A1] border border-gray-200 md:border-transparent shadow-sm hover:opacity-80"
+                className="h-9 md:h-auto px-2.5 md:px-3 md:py-1.5 text-[13px] md:text-xs font-bold rounded-lg lift flex items-center gap-1.5 bg-white text-[#7654A1] border border-gray-200 md:border-transparent shadow-sm"
                 title="Reading settings"
                 aria-expanded={readerOpen}
                 aria-controls={readerOpen ? 'reader-settings-panel' : undefined}
@@ -249,7 +249,7 @@ export const Header = ({
                               key={option.value}
                               type="button"
                               onClick={() => setting.onChange(option.value)}
-                              className={`px-2 py-1 rounded border text-xs font-semibold transition-colors ${
+                              className={`px-2 py-1 rounded border text-xs font-semibold lift ${
                                 selected
                                   ? 'bg-[#7654A1] border-[#7654A1] text-white'
                                   : 'bg-white border-gray-300 text-gray-700 hover:border-[#7654A1] hover:text-[#7654A1]'
@@ -282,7 +282,7 @@ export const Header = ({
 
             <button
               onClick={() => window.print()}
-              className="hidden md:flex px-3 py-1.5 text-xs font-bold rounded-lg transition-all active:scale-95 items-center gap-2 h-full bg-white text-[#7654A1] shadow-sm hover:opacity-80"
+              className="hidden md:flex px-3 py-1.5 text-xs font-bold rounded-lg lift items-center gap-2 h-full bg-white text-[#7654A1] shadow-sm"
               title="Print Current View"
             >
               <AppIcon name="Printer" size={16} />
@@ -298,7 +298,7 @@ export const Header = ({
             <button
               type="button"
               onClick={() => setSuggestionModalOpen(true)}
-              className="px-2.5 py-1.5 text-xs font-bold rounded-lg transition-all active:scale-95 flex items-center gap-1.5 text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200/80 shadow-sm"
+              className="px-2.5 py-1.5 text-xs font-bold rounded-lg lift flex items-center gap-1.5 text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200/80 shadow-sm"
               title="Send a Suggestion"
               aria-label="Send a suggestion"
               aria-haspopup="dialog"

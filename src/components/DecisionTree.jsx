@@ -50,7 +50,7 @@ export const DecisionTree = ({ treeId, onBack, onShowVisualization, onOpenRefere
     return (
       <div className="animate-fade-in py-20 text-center text-gray-400">
         <p className="text-lg">Error: Invalid node in decision tree.</p>
-        <button onClick={handleReset} className="mt-4 px-4 py-2 bg-amber-600 text-white rounded-lg hover:bg-amber-700 transition-colors">
+        <button onClick={handleReset} className="mt-4 px-4 py-2 bg-amber-600 text-white rounded-lg hover:bg-amber-700 lift">
           Reset Tree
         </button>
       </div>
@@ -75,7 +75,7 @@ export const DecisionTree = ({ treeId, onBack, onShowVisualization, onOpenRefere
             <button
               type="button"
               onClick={onShowVisualization}
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg hover:bg-amber-100 transition-colors"
+              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg hover:bg-amber-100 lift"
             >
               <AppIcon name="GitBranch" size={14} />
               View Full Tree
@@ -122,7 +122,7 @@ export const DecisionTree = ({ treeId, onBack, onShowVisualization, onOpenRefere
                   <button
                     key={i}
                     onClick={() => handleOption(option.next, option.label)}
-                    className="w-full text-left px-5 py-4 rounded-xl border border-gray-200 bg-white hover:bg-amber-50 hover:border-amber-400 hover:shadow-sm transition-all text-sm font-medium text-gray-800 flex items-center justify-between gap-3 group active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                    className="w-full text-left px-5 py-4 rounded-xl border border-gray-200 bg-white hover:bg-amber-50 hover:border-amber-400 lift text-sm font-medium text-gray-800 flex items-center justify-between gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
                   >
                     <span>{option.label}</span>
                     <AppIcon name="ChevronRight" size={16} className="shrink-0 text-gray-400 transition group-hover:translate-x-0.5 group-hover:text-amber-600" />
@@ -136,7 +136,7 @@ export const DecisionTree = ({ treeId, onBack, onShowVisualization, onOpenRefere
               {pathHistory.length > 0 && (
                 <button
                   onClick={handleGoBack}
-                  className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-gray-600 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"
+                  className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-gray-600 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 lift"
                 >
                   <AppIcon name="ChevronLeft" size={14} />
                   Go Back
@@ -169,20 +169,20 @@ export const DecisionTree = ({ treeId, onBack, onShowVisualization, onOpenRefere
             <div className="flex flex-wrap gap-3">
               <button
                 onClick={handleGoBack}
-                className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-gray-600 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"
+                className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-gray-600 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 lift"
               >
                 <AppIcon name="ChevronLeft" size={14} />
                 Go Back
               </button>
               <button
                 onClick={handleReset}
-                className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-amber-700 bg-amber-50 border border-amber-200 rounded-lg hover:bg-amber-100 transition-colors"
+                className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-amber-700 bg-amber-50 border border-amber-200 rounded-lg hover:bg-amber-100 lift"
               >
                 <AppIcon name="RotateCcw" size={14} />
                 Try Different Scenario
               </button>
               <CopySummaryButton
-                className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-gray-600 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors sm:ml-auto"
+                className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-gray-600 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 lift sm:ml-auto"
                 getText={() => buildTreeSummary({
                   title: tree.title,
                   steps: pathHistory.map((step) => ({ question: questionText(step.nodeId), answer: step.choice })),
@@ -228,7 +228,7 @@ export const DecisionTree = ({ treeId, onBack, onShowVisualization, onOpenRefere
           <div className="mt-5 flex flex-wrap gap-2">
             <button
               onClick={handleGoBack}
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-gray-600 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"
+              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-gray-600 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 lift"
             >
               <AppIcon name="ChevronLeft" size={14} />
               Go Back

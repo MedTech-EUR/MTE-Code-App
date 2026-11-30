@@ -395,7 +395,7 @@ export const Sidebar = ({
                 <button
                   key={term}
                   onClick={() => setSearchTerm(term)}
-                  className="text-xs bg-slate-100 hover:bg-purple-50 text-slate-700 hover:text-[#7654A1] border border-slate-200 hover:border-purple-200 rounded-lg px-2.5 py-1 font-medium transition-all flex items-center gap-1.5 group"
+                  className="text-xs bg-slate-100 hover:bg-purple-50 text-slate-700 hover:text-[#7654A1] border border-slate-200 hover:border-purple-200 rounded-lg px-2.5 py-1 font-medium lift flex items-center gap-1.5 group"
                   title={`Search for "${term}"`}
                   type="button"
                 >
@@ -437,7 +437,7 @@ export const Sidebar = ({
                 <button
                   key={chip.key}
                   onClick={() => toggleType(chip.key)}
-                  className={`px-2 py-0.5 text-[10px] font-bold rounded-md border transition-colors ${
+                  className={`px-2 py-0.5 text-[10px] font-bold rounded-md border lift ${
                     typeFilter.has(chip.key)
                       ? 'bg-purple-100 text-purple-700 border-purple-200'
                       : 'bg-gray-50 text-gray-400 border-gray-200 hover:bg-gray-100'
@@ -783,7 +783,7 @@ export const Sidebar = ({
                 alert("To install the app, look for the install icon in your browser's address bar or menu.");
               }
             }}
-            className="flex items-center justify-center w-full px-4 py-3 text-sm font-bold rounded-xl text-[#7654A1] bg-[#7654A1]/10 border border-[#7654A1]/20 hover:bg-[#7654A1]/15 hover:border-[#7654A1]/30 transition-colors gap-2"
+            className="flex items-center justify-center w-full px-4 py-3 text-sm font-bold rounded-xl text-[#7654A1] bg-[#7654A1]/10 border border-[#7654A1]/20 hover:bg-[#7654A1]/15 hover:border-[#7654A1]/30 lift gap-2"
           >
             <AppIcon name="Download" size={18} />
             Install The Code App

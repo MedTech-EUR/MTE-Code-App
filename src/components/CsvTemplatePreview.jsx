@@ -74,7 +74,7 @@ export const CsvTemplatePreview = ({ csvText, downloadUrl, filename }) => {
                 <tr key={`${rowIndex}-${cells.join('\u001f')}`} className="bg-white">
                   {cells.map((cell, cellIndex) => (
                     <td
-                      key={cellIndex}
+                      key={`${cellIndex}-${cell}`}
                       className="max-w-52 border-b border-r border-slate-200 px-3 py-2.5 text-slate-700 first:border-l"
                     >
                       <span className="block break-words">

@@ -20,7 +20,7 @@ export const CsvTemplatePreview = ({ csvText, downloadUrl, filename }) => {
     >
       <div className="flex flex-col gap-4 border-b border-cyan-200 bg-white/80 p-5 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-cyan-100 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-cyan-800">
+          <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-[#007a86] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
             <AppIcon name="CVSIcon" size={12} />
             Convenience preview
           </div>
@@ -74,7 +74,7 @@ export const CsvTemplatePreview = ({ csvText, downloadUrl, filename }) => {
                 <tr key={`${rowIndex}-${cells.join('\u001f')}`} className="bg-white">
                   {cells.map((cell, cellIndex) => (
                     <td
-                      key={`${cellIndex}-${cell}`}
+                      key={cellIndex}
                       className="max-w-52 border-b border-r border-slate-200 px-3 py-2.5 text-slate-700 first:border-l"
                     >
                       <span className="block break-words">
